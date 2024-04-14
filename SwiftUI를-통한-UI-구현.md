@@ -30,7 +30,7 @@ private struct MemoListContentView: View {
 
 # Date Picker를 통한 날짜 입력
 ## ViewModel과 DatePicker 연결하기
-DatePicker를 통해 선택된 날짜 date를 @Binding으로 ViewModel의 memo와 **양방향 연결**하여 날짜를 입력 받습니다.
+DatePicker를 통해 선택된 날짜 date를 `@Binding`으로 ViewModel의 memo와 **양방향 연결**하여 날짜를 입력받습니다.
 - ObservableObject는 $ 접두사를 통해 포함된 모든 프로퍼티에 대한 바인딩을 자동으로 제공합니다.([참고](https://forums.developer.apple.com/forums/thread/126796))
 
 <details>
@@ -107,13 +107,9 @@ final class SheetViewModel: ObservableObject {
 <br>
 
 ## DatePicker label에 대한 고찰
-|1.  label 값만 줬을 때|
-|:--:|
-|<img src="https://github.com/yagom-academy/ios-project-manager/assets/106504779/2f929e77-4196-431c-a55a-6e3ab9723b96" width ="300">|
-|**2. label에 빈 문자열을 줬을 때**|
-|<img src="https://github.com/yagom-academy/ios-project-manager/assets/106504779/b8ad5958-ce8c-4012-8926-e70da0bf0d63" width ="300">|
-|**3. labelsHidden()를 적용했을 때**|
-|<img src="https://github.com/yagom-academy/ios-project-manager/assets/106504779/a1a223cb-cf29-48cf-9363-4293cd201e85" width ="300">|
+|1.  label 값만 줬을 때|2. label에 빈 문자열을 줬을 때|3. labelsHidden()를 적용했을 때|
+|:--:|:--:|:--:|
+|<img src="https://github.com/yagom-academy/ios-project-manager/assets/106504779/2f929e77-4196-431c-a55a-6e3ab9723b96" width ="300">|<img src="https://github.com/yagom-academy/ios-project-manager/assets/106504779/b8ad5958-ce8c-4012-8926-e70da0bf0d63" width ="300">|<img src="https://github.com/yagom-academy/ios-project-manager/assets/106504779/a1a223cb-cf29-48cf-9363-4293cd201e85" width ="300">|
 
 1. DatePicker에 label(title)이 들어가면, title과 DatePicker가 각각 leading, trailing으로 정렬되는 것을 확인할 수 있었습니다.
 2. label에 빈 문자열이 들어가더라도 label에 값이 있다고 판단하여 이 역시 DatePicker가 trailing으로 정렬되었습니다.
@@ -126,7 +122,7 @@ final class SheetViewModel: ObservableObject {
 # 날짜 Localization 
 - 앱 특성상 날짜가 자주 쓰이기 때문에 `날짜`에 대한 localization을 제공하기로 하였습니다.
     - memo에 저장되는 Date값과 DatePicker의 Date에 locale 적용
-- 사용자 입장에서 익숙한 경험을 유지할 수 있도록 하기 위하여 사용자가 있는 지역(region)보다 사용자가 설정해둔 **선호하는 언어**의 날짜 포맷으로 localization을 해주었습니다.
+- 사용자 입장에서 익숙한 경험을 유지할 수 있도록 사용자가 있는 지역(region)보다 사용자가 설정해둔 **선호하는 언어**의 날짜 포맷으로 localization을 해주었습니다.
     - 선호하는 언어 목록을 가져오기 위하여 NSLocale의 `preferredLanguages` 프로퍼티를 사용
 
 ```swift
@@ -159,7 +155,8 @@ struct DeadlinePicker: View {
 <br>
 
 # Custom View Modifier 적용
-코드의 재사용성을 높이기 위해 Custom View Modifier를 적용해보았습니다.
+코드의 `재사용성`을 높이기 위해 Custom View Modifier를 적용해보았습니다.
+
 1. ViewModifier 정의 및 body 구현
 ```swift
 struct SheetBackground: ViewModifier {
