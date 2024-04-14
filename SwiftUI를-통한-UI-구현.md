@@ -29,7 +29,7 @@ private struct MemoListContentView: View {
 <br>
 
 # Date Picker를 통한 날짜 입력
-## ViewModel과 DatePicker 연결하기
+### ViewModel과 DatePicker 연결하기
 DatePicker를 통해 선택된 날짜 date를 `@Binding`으로 ViewModel의 memo와 **양방향 연결**하여 날짜를 입력받습니다.
 - ObservableObject는 $ 접두사를 통해 포함된 모든 프로퍼티에 대한 바인딩을 자동으로 제공합니다.([참고](https://forums.developer.apple.com/forums/thread/126796))
 
@@ -106,7 +106,7 @@ final class SheetViewModel: ObservableObject {
 
 <br>
 
-## DatePicker label에 대한 고찰
+### DatePicker label에 대한 고찰
 |1.  label 값만 줬을 때|2. label에 빈 문자열을 줬을 때|3. labelsHidden()를 적용했을 때|
 |:--:|:--:|:--:|
 |<img src="https://github.com/yagom-academy/ios-project-manager/assets/106504779/2f929e77-4196-431c-a55a-6e3ab9723b96" width ="300">|<img src="https://github.com/yagom-academy/ios-project-manager/assets/106504779/b8ad5958-ce8c-4012-8926-e70da0bf0d63" width ="300">|<img src="https://github.com/yagom-academy/ios-project-manager/assets/106504779/a1a223cb-cf29-48cf-9363-4293cd201e85" width ="300">|
@@ -200,13 +200,13 @@ struct SheetView: View {
 # ZStack과 Overlay
 ZStack과 Overlay의 차이점을 알고 필요한 곳에 적절히 적용하였습니다.
 
-## ZStack
+### ZStack
 > A view that overlays its subviews, aligning them in both axes. (하위 뷰를 오버레이하여, 양쪽 축에 정렬합니다.)
 - ZStack은 연속되는 각 하위 뷰에 이전 뷰보다 더 높은 **z축** 값을 할당하므로, 이후 하위 뷰가 이전 뷰의 위에 표시됩니다.(zIndex로 우선순위를 바꿀 수 있음)
 - ZStack의 자식뷰들은 서로에 대해 독립적입니다.
 - ZStack에 frame을 따로 주지 않은 이상 크기가 가장 큰 자식뷰를 기준으로 ZStack의 fit이 결정됩니다.
 
-## Overlay
+### Overlay
 > Layers the views that you specify in front of this view. (이 뷰 앞에 지정한 뷰를 계층화합니다.)
 - overlay는 하나 이상의 뷰를 다른 뷰 **앞에** 배치할 수 있습니다. 
 - 즉, z축과 관계 없이 위로만 오버레이되어 기본 뷰 위에 다른 요소를 추가하는 역할을 합니다.
@@ -222,7 +222,7 @@ List의 한 셀을 **long Press(hold gesture)** 했을 때, 해당 셀을 다른
 |:--:|:--:|
 |**ContextMenu**|<img src="https://hackmd.io/_uploads/HyKw8qUx0.png" width="500">|
 
-## Popover
+### Popover
 `Popover`는 사람들이 컨트롤이나 대화형 영역을 클릭하거나 탭할 때 **다른 콘텐츠 위에** 표시되는 일반적인 뷰입니다. [H.I.G](https://developer.apple.com/design/human-interface-guidelines/popovers)에 따르면 
 - 소량의 정보나 기능을 노출할 때, 혹은 콘텐츠를 위한 공간이 일시적으로 필요한 경우 사용됩니다. 
 - 또한 compact views에서는 popovers를 사용을 피하고 wide views에서 사용하라고 권장합니다. 
@@ -270,7 +270,7 @@ private struct MemoCellView: View {
 
 </details>
 
-## ContextMenu
+### ContextMenu
 `ContextMenu`는 인터페이스를 복잡하게 하지 않고도 **항목과 직접 관련된 기능에 접근**할 수 있게합니다. [H.I.G](https://developer.apple.com/design/human-interface-guidelines/context-menus)에 따르면 
 - 현재 상황에서 가장 필요할 가능성이 높은 명령에 빠르게 접근할 수 있도록 도움을 줄 때 사용됩니다.
 - ContextMenu는 자주 사용하는 항목에 편리하게 접근할 수 있지만 기본적으로 숨겨져 있어 사람들이 메뉴가 있다는 사실을 모를 수 있어, 기본 인터페이스에서도 ContextMene 항목을 사용할 수 있어야한다고 권장합니다.
@@ -308,7 +308,7 @@ private struct MemoCellView: View {
 
 </details>
 
-## 최종 선택 - ContextMenu
+### 최종 선택 - ContextMenu
 아래와 같은 이유로 Popover 대신 ContextMemo를 선택하였습니다.
 1. 카테고리를 이동하기 위한 메뉴를 보여주는 것은 ContextMenu의 목적인 **항목과 직접 관련된 기능에 접근**하는 것에 부합
 2. 셀을 선택했을 때 **어떤 셀을 선택하였는지 명확하게 보여주는 점**이 사용자에게 더 좋은 경험을 제공
