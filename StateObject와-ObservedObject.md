@@ -216,22 +216,15 @@
     - memoListViewModel의 memos값을 확인해보려다 저희가 놓친 부분을 찾을 수 있었습니다.
     - 뷰가 무효화되어 다시 그려질 때마다 주입되는 `MemoListViewModel`의 주소값을 확인해보았더니 MemoListViewModel이 처음 생성되었을 때의 주소값과 같았습니다!
        - 즉, MemoBoardViewModel의 memos가 변경됨에 따라 memoListViewModel의 인스턴스를 새로 만들어 MemoListView를 그리는 줄 알았으나, `StateObject`로 선언된 memoListViewModel은 초기에 한 번만 생성되고 변경되지 않은 것이었습니다.
-        ```
-        // 초기 생성시 주소값
-        // todo
-        (lldb) po memoListViewModel
-        <MemoListViewModel: 0x6000019cc1e0>
 
-        // doing
-        (lldb) po memoListViewModel
-        <MemoListViewModel: 0x6000019d55a0>
+        <table>
+        <tr>
+        <td> 초기 생성시 주소값 </td> <td> 뷰 무효화 이후의 주소값 </td>
+        </tr>
+        <tr>
+        <td>
 
-        // done
-        (lldb) po memoListViewModel
-        <MemoListViewModel: 0x6000019d6ac0>
-            
-            
-        // 뷰 무효화 이후의 주소값
+        ```swift
         // todo
         (lldb) po memoListViewModel
         <MemoListViewModel: 0x6000019cc1e0>
@@ -244,15 +237,40 @@
         (lldb) po memoListViewModel
         <MemoListViewModel: 0x6000019d6ac0>
         ```
+
+        </td>
+        <td>
+
+        ```swift
+        // todo
+        (lldb) po memoListViewModel
+        <MemoListViewModel: 0x6000019cc1e0>
+
+        // doing
+        (lldb) po memoListViewModel
+        <MemoListViewModel: 0x6000019d55a0>
+
+        // done
+        (lldb) po memoListViewModel
+        <MemoListViewModel: 0x6000019d6ac0>
+        ```
+
+        </td>
+        </tr>
+        </table>
 
     - 검증을 위해 MemoListView에 StateObject로 선언되어있던 MemoListViewModel을 `ObservedObject`으로 변경하여 실행시켜보았습니다.
        - 매번 새로운 MemoListViewModel이 생성 되어 모두 다른 주소값을 가지고 있는 것을 확인할 수 있었습니다.(아래 주소값 참고)
        - `onChange` 메서드를 사용하지 않아도, MemoBoardViewModel의 memos가 바뀌었을 때 뷰가 업데이트 되는 것을 확인할 수 있었습니다.
 
-        ```
-        // 초기 생성시 주소값
-        ...
+        <table>
+        <tr>
+        <td> 초기 생성시 주소값 </td> <td> 뷰 무효화 이후의 주소값 </td>
+        </tr>
+        <tr>
+        <td>
 
+        ```swift
         // todo
         (lldb) po memoListViewModel
         <MemoListViewModel: 0x6000018357a0>
@@ -264,9 +282,12 @@
         // done
         (lldb) po memoListViewModel
         <MemoListViewModel: 0x600001808900>
+        ```
 
+        </td>
+        <td>
 
-        // 뷰 무효화 이후의 주소값
+        ```swift
         // todo
         (lldb) po memoListViewModel
         <MemoListViewModel: 0x6000018b4e20>
@@ -280,6 +301,9 @@
         <MemoListViewModel: 0x600001854da0>
         ```
 
+        </td>
+        </tr>
+        </table>
     
     - => 뷰가 그려지는 순서의 문제가 아니라 StateObject와 ObservedObject의 차이에서 오는 문제였습니다.
 
