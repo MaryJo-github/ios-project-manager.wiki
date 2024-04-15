@@ -305,7 +305,7 @@
         </tr>
         </table>
     
-    - => 뷰가 그려지는 순서의 문제가 아니라 StateObject와 ObservedObject의 차이에서 오는 문제였습니다.
+    - 뷰가 그려지는 순서의 문제가 아니라 StateObject 특성에서 파생된 문제였음을 알 수 있었습니다.
 
 <br>
 
